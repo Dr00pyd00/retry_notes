@@ -7,7 +7,8 @@
 
 '''
 
-from dataclasses import dataclass 
+from dataclasses import dataclass
+from datetime import datetime 
 
 MAX_LEN_TITLE = 30
 
@@ -23,6 +24,7 @@ class Note:
     '''
     id: int 
     text: str 
+    created_at: datetime
 
     @property 
     def title(self):
