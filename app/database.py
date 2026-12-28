@@ -45,7 +45,7 @@ def open_database(path: Path | str ) -> Generator[sqlite3.Connection]:
         # create the conn to yield after 
         conn = sqlite3.connect(path) 
     except (OSError, sqlite3.Error) as e:
-        raise DatabaseError('Impossible to open base {path} : {e}') from e 
+        raise DatabaseError(f'Impossible to open base {path} : {e}') from e 
     # setup Row + autoMigration + yield + safe close 
     try:
         conn.row_factory = sqlite3.Row # return data close like a dict 
@@ -73,6 +73,7 @@ def _migrate(conn: sqlite3.Connection) -> None:
     # one by one, the versions newers are executed and the version number is setup
     for version, sql_cmd in enumerate(pending, start=current_version + 1):
         with conn:
+            conn.execute('BEGIN')
             conn.execute(sql_cmd)
             conn.execute(f'PRAGMA user_version = {version}')
 
