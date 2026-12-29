@@ -110,7 +110,7 @@ class NoteRepositry:
         return Note(
                 id=row['id'],
                 text=row['text'],
-                created_at=row['created_at'],
+                created_at=datetime.fromisoformat(row['created_at']),
                 )
     
 
