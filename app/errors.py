@@ -11,7 +11,7 @@ class NoteNotFoundError(NoteAppError):
     requires:
         - `id` of the note
     '''
-    def __init__(self, note_id):
+    def __init__(self, note_id: int):
         self.note_id = note_id 
         super().__init__(f'Note with ID:{self.note_id} NOT FOUND.')
 
