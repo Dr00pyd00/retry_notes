@@ -12,7 +12,7 @@ MIGRATIONS: tuple[str,...] = (
         ''' 
         CREATE TABLE notes (
             id          INTEGER PRIMARY KEY,
-            text        TEXT    NOT NULL,
+            text        TEXT    NOT NULL CHECK (length(trim(text)) > 0),
             created_at  TEXT    NOT NULL
         )
         ''',
