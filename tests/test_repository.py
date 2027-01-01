@@ -1,9 +1,11 @@
 
-import sqlite3 
+import sqlite3
+
+import pytest 
 
 from app.models import Note 
 from app.repository import NoteRepositry 
-from tests.conftest import NOW_TEST, note2_test
+from tests.conftest import NOW_TEST
 
 
 
@@ -32,6 +34,12 @@ def test_delete_note_success(repositry_test: NoteRepositry, note1_test: Note) ->
     assert deleted is True 
 
 
+def test_delete_note_inexistant_id(repositry_test: NoteRepositry) -> None:
+    deleted = repositry_test.delete(99999999)
+
+    assert deleted is False 
+
+
 def test_delete_all_notes_sucess(repositry_test: NoteRepositry, note1_test: Note, note2_test: Note) -> None:
     num_deleted = repositry_test.delete_all()
 
@@ -40,9 +48,12 @@ def test_delete_all_notes_sucess(repositry_test: NoteRepositry, note1_test: Note
 
 
 def test_created_note_with_empty_text(repositry_test: NoteRepositry) -> None:
-    note = repositry_test.add('', NOW_TEST)
+    with pytest.raises(sqlite3.IntegrityError):  # pourquoi cette error en particulier? 
+        repositry_test.add('    ', created_at=NOW_TEST)
 
-    # TODO : voir comment bloquer note vide 
+
+
+
 
 
 
